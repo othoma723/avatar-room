@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
@@ -8,22 +8,100 @@
          lives outside the space's routes and fails auth. -->
     <link rel="icon" href="data:," />
     <title>アバター部屋観察アプリ</title>
+    <!-- 起動スプラッシュ: JSが届く前から「箱庭をひらいています」を見せる。
+         React のローディング画面がマウント時に引き継いで消す。 -->
+    <style>
+      html, body { margin: 0; background: #211e1a; }
+      #boot-splash {
+        position: fixed; inset: 0; z-index: 90;
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px; box-sizing: border-box;
+        background:
+          radial-gradient(90% 70% at 50% 18%, rgba(201,168,106,.16), transparent 60%),
+          radial-gradient(70% 55% at 82% 88%, rgba(147,165,140,.14), transparent 65%),
+          linear-gradient(168deg, #2a251e 0%, #211e1a 52%, #1b1814 100%);
+        color: #f2ede1;
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI",
+          "Noto Sans JP", system-ui, sans-serif;
+      }
+      #boot-splash .card {
+        width: min(340px, 100%); text-align: center;
+        border: 1px solid rgba(201,168,106,.4); border-radius: 28px;
+        padding: 30px 26px 24px; box-sizing: border-box;
+        background:
+          radial-gradient(120% 150% at 50% 0%, rgba(201,168,106,.13), transparent 58%),
+          rgba(38,34,29,.72);
+        box-shadow: 0 30px 70px rgba(10,8,6,.55);
+      }
+      #boot-splash .house { width: 128px; margin: 0 auto 6px; color: #c9a86a;
+        animation: boot-bob 3s ease-in-out infinite alternate; }
+      #boot-splash .house svg { width: 100%; height: auto; display: block; }
+      #boot-splash h1 {
+        margin: 8px 0 0; font-size: 21px; font-weight: 700; letter-spacing: .08em;
+        font-family: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho",
+          "Noto Serif JP", serif;
+      }
+      #boot-splash p { margin: 6px 0 0; font-size: 13.5px; font-weight: 600;
+        color: #b3a893; letter-spacing: .05em; }
+      #boot-splash .bar {
+        position: relative; margin-top: 16px; height: 10px; border-radius: 999px;
+        background: rgba(242,237,225,.1); border: 1px solid rgba(242,237,225,.12);
+        overflow: hidden;
+      }
+      #boot-splash .bar i {
+        position: absolute; top: 0; bottom: 0; width: 38%; border-radius: 999px;
+        background: linear-gradient(90deg, #93a58c, #c9a86a, #f6d488);
+        animation: boot-slide 1.5s ease-in-out infinite;
+      }
+      @keyframes boot-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+      @keyframes boot-slide {
+        0% { left: -40%; } 55% { left: 62%; } 100% { left: 104%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .house, #boot-splash .bar i { animation: none; }
+        #boot-splash .bar i { left: 31%; }
+      }
+    </style>
     
-  <link rel="stylesheet" crossorigin href="./assets/app.css">
-<script src="./assets/previews-data.js"></script>
-<script src="./assets/glb-data-1.js"></script>
-<script src="./assets/glb-data-2.js"></script>
-<script src="./assets/glb-data-3.js"></script>
-<script src="./assets/glb-data-4.js"></script>
-<script src="./assets/glb-data-5.js"></script>
-<script src="./assets/glb-data-6.js"></script>
-<script>
-(function(){try{var b64=(window.__GLB_PARTS__||[]).join('');var bin=atob(b64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);window.__GLB_URL__=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));window.__GLB_PARTS__=null;}catch(e){console.error('glb decode failed',e);window.__GLB_URL__='./assets/blender-assets.glb';}})();
-</script>
-<script type="module" crossorigin src="./assets/app.js"></script></head>
+  <link rel="stylesheet" href="./assets/app.css?v=202612281511"></head>
   <body>
+    <div id="boot-splash" role="status" aria-label="読み込み中">
+      <div class="card">
+        <div class="house" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 46 60 14l46 32" />
+            <path d="M24 40v40h72V40" />
+            <rect x="50" y="56" width="20" height="24" rx="3" fill="rgba(147,165,140,.35)" />
+            <rect x="32" y="50" width="13" height="13" rx="2" fill="rgba(246,212,136,.55)" />
+            <rect x="75" y="50" width="13" height="13" rx="2" fill="rgba(246,212,136,.3)" />
+            <path d="M60 2l1.8 4.2L66 7l-3.2 2.8.9 4.2L60 11.8 56.3 14l.9-4.2L54 7l4.2-.8Z"
+              fill="#f6d488" stroke="none" />
+          </svg>
+        </div>
+        <h1>箱庭をひらいています</h1>
+        <p>部屋を組み立てています</p>
+        <div class="bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
     <div
       data-generated-space-root=""
     ></div>
-  </body>
+  <script src="./assets/previews-data.js?v=202612281511"></script>
+<script src="./assets/glb-data-1.js?v=202612281511"></script>
+<script src="./assets/glb-data-2.js?v=202612281511"></script>
+<script src="./assets/glb-data-3.js?v=202612281511"></script>
+<script src="./assets/glb-data-4.js?v=202612281511"></script>
+<script src="./assets/glb-data-5.js?v=202612281511"></script>
+<script src="./assets/glb-data-6.js?v=202612281511"></script>
+<script src="./assets/glb-extra-data-1.js?v=202612281511"></script>
+<script src="./assets/glb-extra-data-2.js?v=202612281511"></script>
+<script src="./assets/glb-extra-data-3.js?v=202612281511"></script>
+<script>
+(function(){function dec(parts,fallback){try{var b64=(parts||[]).join('');var bin=atob(b64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));}catch(e){console.error('glb decode failed',e);return fallback;}}
+window.__GLB_URL__=dec(window.__GLB_PARTS__,'./assets/blender-assets.glb');window.__GLB_PARTS__=null;
+window.__GLB_EXTRA_URL__=dec(window.__GLB_EXTRA_PARTS__,'./assets/blender-assets-extra.glb');window.__GLB_EXTRA_PARTS__=null;})();
+</script>
+<script type="module" src="./assets/app.js?v=202612281511"></script>
+</body>
 </html>
